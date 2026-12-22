@@ -1,0 +1,13 @@
+{
+  "name": "next-reward-caregiver",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "kv_namespaces": [{"binding":"REWARDS","id":"REPLACE_WITH_KV_NAMESPACE_ID"}],
+  "vars": {
+    "FRONTEND_ORIGIN": "https://YOUR-GITHUB-USERNAME.github.io",
+    "GITHUB_OWNER": "YOUR-GITHUB-USERNAME",
+    "GITHUB_REPO": "YOUR-EXISTING-REWARD-TIMER-REPO",
+    "GITHUB_WORKFLOW": "reward-timer.yml",
+    "GITHUB_REF": "main"
+  }
+}
