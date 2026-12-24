@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f7f8f5"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Next Reward">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
-<title>Next Reward • Caregiver</title><link rel="stylesheet" href="style.css">
+<title>Next Reward • Caregiver</title><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main class="shell">
@@ -25,9 +25,9 @@
 <div id="finishFields" class="hidden"><input id="finishTime" type="datetime-local"><p class="hint">Choose a time up to 350 minutes from now.</p></div>
 </section>
 <section class="preview-section"><div class="section-head"><h2>Lock Screen preview</h2><span class="mini-label">Illustrative</span></div><div class="activity"><div class="activity-image" id="activityImage"><span>✳</span></div><div class="activity-body"><div class="activity-top"><div><strong id="previewCue">Use kind words</strong><small>Next reward</small></div><b id="previewTime">30:00</b></div><div class="reward-line" id="previewReward">Ice cream · 5:00 PM</div><div class="progress"><div></div></div></div></div><p class="hint">PushWard controls the final size and layout.</p></section>
-<div class="status" id="status" role="status" aria-live="polite"></div><footer class="actions"><button type="button" class="secondary save" id="saveReward">Save reward</button><button type="submit" class="primary" id="startTimer">Start timer <span aria-hidden="true">→</span></button></footer>
+<div class="status" id="status" role="status" aria-live="polite"></div><section class="cancel-section" aria-labelledby="cancelTitle"><div><h2 id="cancelTitle">Current reward</h2><p class="hint">Stop the current timer if the reward is no longer available.</p></div><button type="button" class="cancel-button" id="cancelTimer">Cancel reward</button></section><footer class="actions"><button type="button" class="secondary save" id="saveReward">Save reward</button><button type="submit" class="primary" id="startTimer">Start timer <span aria-hidden="true">→</span></button></footer>
 </form>
 </main>
 <dialog id="connectionDialog"><form id="connectionForm"><div class="section-head"><h2>Connect to PushWard</h2><button type="button" class="icon-button" id="closeDialog" aria-label="Close">×</button></div><p>Connect to the private caregiver backend. Your GitHub and PushWard API keys stay on the server.</p><label for="backendUrl">Backend URL</label><input id="backendUrl" type="url" placeholder="https://reward-api.example.workers.dev" autocapitalize="none"><label for="passcode">Caregiver access key</label><input id="passcode" type="password" autocomplete="current-password" placeholder="Access key (not your PushWard token)"><p class="hint">The access key is kept in this tab's session. You can use the reward editor without connecting.</p><p id="connectError" role="alert"></p><button class="primary" type="submit">Connect</button><button class="secondary" type="button" id="disconnect">Disconnect</button></form></dialog>
-<script src="app.js" defer></script>
+<script src="app.js?v=3" defer></script>
 </body></html>

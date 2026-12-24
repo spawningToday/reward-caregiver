@@ -23,9 +23,16 @@ async function api(path,method="GET",body){if(!endpoint||!access)throw Error("Co
 function connectionUI(){ $("connectionDot").classList.toggle("online",connected);$("connectionLabel").textContent=connected?"Connected · shared reward library":"Preview mode · not connected";$("connectLink").textContent=connected?"Settings":"Connect"}
 function updateLocal(r){const previous=items.findIndex(x=>x.id===r.id);const old=items.slice();if(previous>=0)items[previous]=r;else items.push(r);if(!persist()){items=old;throw Error("Could not save reward on this device.")}selected=r.id;drawLibrary();$("editorTitle").textContent="Edit reward";$("deleteReward").classList.remove("hidden")}
 async function syncOne(r){if(!connected)return r;const saved=await api("/rewards/"+encodeURIComponent(r.id),"PUT",r);return saved.reward}
-async function run(action){if(busy)return;busy=true;for(const id of ["saveReward","startTimer","deleteReward"])$(id).disabled=true;try{await action()}catch(e){msg(e.message,true)}finally{busy=false;for(const id of ["saveReward","startTimer","deleteReward"])$(id).disabled=false}}
+async function run(action){if(busy)return;busy=true;for(const id of ["saveReward","startTimer","deleteReward","cancelTimer"])$(id).disabled=true;try{await action()}catch(e){msg(e.message,true)}finally{busy=false;for(const id of ["saveReward","startTimer","deleteReward","cancelTimer"])$(id).disabled=false}}
 $("saveReward").onclick=()=>run(async()=>{let r=candidate();if(connected)r=await syncOne(r);updateLocal(r);setPhoto(r.photo);msg(connected?"Reward saved to the shared library.":"Reward saved on this iPhone. Connect to sync and start timers.")});
 $("rewardForm").onsubmit=e=>{e.preventDefault();run(async()=>{const r=candidate();if(!connected){msg("Connect the caregiver backend before starting a timer. Nothing has been sent to PushWard.",true);openConnection();return}msg("Saving reward and requesting timer…");const saved=await syncOne(r);updateLocal(saved);setPhoto(saved.photo);const result=await api("/start","POST",{reward:saved,minutes:r.minutes});msg("Timer requested successfully for "+saved.reward+". Check the receiving device for the Live Activity."+(result.runUrl?"\nWorkflow: "+result.runUrl:""))})};
+$("cancelTimer").onclick=()=>run(async()=>{
+ if(!connected){msg("Connect the caregiver backend before cancelling a timer.",true);openConnection();return}
+ if(!confirm("Cancel the current reward timer on the recipient’s devices? This will not delete the saved reward."))return;
+ msg("Requesting cancellation…");
+ const result=await api("/cancel","POST",{});
+ msg("Cancellation requested. Check the recipient’s Lock Screen: the card should disappear once GitHub processes the request."+(result.runUrl?"\nWorkflow: "+result.runUrl:""));
+});
 $("deleteReward").onclick=()=>run(async()=>{if(!selected||!confirm("Delete this saved reward? Any active timer is unaffected."))return;if(connected)await api("/rewards/"+encodeURIComponent(selected),"DELETE");const old=items;items=items.filter(r=>r.id!==selected);if(!persist()){items=old;return}newReward();msg("Reward deleted.")});
 $("newReward").onclick=newReward;$("durationTab").onclick=()=>setMode("duration");$("finishTab").onclick=()=>{if(!$("finishTime").value){const target=new Date(Date.now()+30*60000);target.setMinutes(target.getMinutes()-target.getTimezoneOffset());$("finishTime").value=target.toISOString().slice(0,16)}setMode("finish")};
 for(const key of ["rewardName","cue","minutes","finishTime"])$(key).addEventListener("input",update);
